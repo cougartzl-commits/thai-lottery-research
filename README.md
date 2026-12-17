@@ -3,12 +3,17 @@
 研究问题：**每期只买 1 张六位数彩票，能否让“中任意奖”的样本外命中率稳定达到 5%？**
 （随机买一张的概率约为 1.41%）
 
-结果见 `REPORT.md`。
+- **最新结果（第二轮）：`REPORT.md`**
+- 第一轮报告：`reports/REPORT_round1.md`；第一轮数据：`results/round1/`（原样保留，便于对比）
+- 第二轮数据：`results/round2/`
+- 前瞻登记：`prospective/`
 
 ## 运行
 
 ```bash
 pip install -r requirements.txt
+python run_round2.py --csv data/user/你的数据.csv  # 第二轮全部研究（约 1 小时）
+python predict_next.py --csv data/user/最新.csv --date 2027-01-01   # 冻结模型的前瞻预测
 python run_all.py --csv data/你的数据.csv     # 用你自己的 401 期 CSV
 python run_all.py                              # 用 data/raw/lottonumbers（公开存档的最近 401 期）
 python run_all.py --quick --null-reps 2        # 只检查流程（约 5 分钟）
@@ -31,7 +36,12 @@ python run_all.py --quick --null-reps 2        # 只检查流程（约 5 分钟�
 | `lottery/metaphysics.py` | 梅花易数、干支五行、六爻纳甲日期取数 |
 | `lottery/experiment.py` | 滚动回测、Optuna 调参、独立验证、Holm/BH 校正、防泄漏检验、合成数据、嵌套重调参 |
 | `lottery/report.py` | 自动生成报告（结论由数据决定） |
-| `run_all.py` | 一键执行全部流程 |
+| `lottery/integrity.py` | 第二轮：前导零、重复号码、缺失奖项、开奖日程审计 |
+| `lottery/stability.py` | 第二轮：马尔可夫分析、参数持续性、动态参数、模型组合、跟随领先者 |
+| `lottery/report2.py` | 第二轮报告 |
+| `run_all.py` | 第一轮流程（输出到 results/round1） |
+| `run_round2.py` | 第二轮流程（输出到 results/round2 与 REPORT.md） |
+| `predict_next.py` | 冻结模型的前瞻预测与台账打分 |
 
 ## 防过拟合措施
 

@@ -1,0 +1,63 @@
+{
+  "registered_on": "2026-12-17",
+  "data_last_draw": "2026-12-01",
+  "note": "模型与参数自本文件提交起冻结；只用此后的新开奖评估；每期每个模型 1 张票。",
+  "models": {
+    "markov": {
+      "family": "markov",
+      "params": {
+        "W": 242,
+        "alpha": 0.2074493134582578,
+        "lag": 2,
+        "w2": 0.23727528881648988
+      }
+    },
+    "ensemble_data": {
+      "family": "ensemble_data",
+      "params": {
+        "freq_window": {
+          "W": 271,
+          "direction": "hot",
+          "w2": 0.7805291762864555
+        },
+        "ewma": {
+          "direction": "hot",
+          "halflife": 120.25918632313113,
+          "w2": 0.6697114487520051
+        },
+        "cross_prize": {
+          "W": 48,
+          "direction": "cold",
+          "gamma": 0.9437480785146242,
+          "w2": 0.6818202991034834
+        },
+        "markov": {
+          "W": 242,
+          "alpha": 0.2074493134582578,
+          "lag": 2,
+          "w2": 0.23727528881648988
+        }
+      }
+    },
+    "random": {
+      "family": "random",
+      "params": {}
+    }
+  },
+  "evaluation": {
+    "baseline": 0.014117708333333335,
+    "n_future_draws": 48,
+    "hits_needed_for_p_lt_0_05": 3,
+    "hits_needed_for_5pct": 3,
+    "power_if_true_rate_5pct": 0.4329543645632286,
+    "power_if_true_rate_3pct": 0.17411348116300318,
+    "final": {
+      "n_future_draws": 96,
+      "hits_needed_for_p_lt_0_05": 4,
+      "hits_needed_for_5pct": 5,
+      "power_if_true_rate_5pct": 0.7127694156159957,
+      "power_if_true_rate_3pct": 0.32547542331292845
+    },
+    "rule": "主要检验在未来 96 期（约 4 年）完成：马尔可夫命中 ≥4 期才算显著优于随机（单一预先指定检验，单侧 α=0.05）；48 期时做一次中期观察（≥3 期），不据此下结论。"
+  }
+}

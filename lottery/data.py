@@ -71,12 +71,77 @@ def convert_txt_archive(folder: Path) -> pd.DataFrame:
     return df[["date", *PRIZE_COLS.keys(), "source"]].fillna("")
 
 
+COLUMN_ALIASES = {
+    "date": ["date", "draw_date", "drawdate", "日期", "开奖日期", "วันที่", "งวด", "งวดวันที่"],
+    "first": ["first", "first_prize", "prize1", "prize_1", "1st", "一等奖", "头奖", "รางวัลที่1", "รางวัลที่ 1"],
+    "near_first": ["near_first", "nearby", "near", "近一等奖", "รางวัลข้างเคียงรางวัลที่1"],
+    "second": ["second", "prize2", "prize_2", "2nd", "二等奖", "รางวัลที่2"],
+    "third": ["third", "prize3", "prize_3", "3rd", "三等奖", "รางวัลที่3"],
+    "fourth": ["fourth", "prize4", "prize_4", "4th", "四等奖", "รางวัลที่4"],
+    "fifth": ["fifth", "prize5", "prize_5", "5th", "五等奖", "รางวัลที่5"],
+    "three_first": ["three_first", "front3", "first3", "front_three", "前三位", "เลขหน้า3ตัว"],
+    "three_last": ["three_last", "last3", "back3", "three", "后三位", "เลขท้าย3ตัว"],
+    "two": ["two", "last2", "back2", "two_last", "后两位", "后二位", "เลขท้าย2ตัว"],
+}
+
+
+def _normalize_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """支持常见别名，以及“宽表”格式（如 three_last_1, three_last_2 或 second1..second5 分列存放）。"""
+    lut = {}
+    for canon, names in COLUMN_ALIASES.items():
+        for n in names:
+            lut[n.lower().replace(" ", "")] = canon
+    groups: dict[str, list[str]] = {}
+    for c in df.columns:
+        key = str(c).strip().lower().replace(" ", "")
+        m = re.fullmatch(r"(.+?)[_\-]?(\d{1,3})", key)
+        if key in lut:
+            groups.setdefault(lut[key], []).append(c)
+        elif m and m.group(1) in lut and lut[m.group(1)] not in ("date",):
+            groups.setdefault(lut[m.group(1)], []).append(c)
+    out = pd.DataFrame(index=df.index)
+    for canon, cols in groups.items():
+        out[canon] = df[cols].astype(str).agg(" ".join, axis=1).str.split().str.join(" ")
+    for c in df.columns:
+        if str(c).strip().lower() == "source":
+            out["source"] = df[c]
+    return out
+
+
+THAI_MONTHS = {"มกราคม": 1, "กุมภาพันธ์": 2, "มีนาคม": 3, "เมษายน": 4, "พฤษภาคม": 5, "มิถุนายน": 6,
+               "กรกฎาคม": 7, "สิงหาคม": 8, "กันยายน": 9, "ตุลาคม": 10, "พฤศจิกายน": 11, "ธันวาคม": 12}
+
+
+def parse_date(s: str) -> str:
+    """接受 2026-12-17、17/12/2026、17 ธันวาคม 2569（泰历佛历）等写法，统一为 ISO 日期字符串。"""
+    t = str(s).strip()
+    for name, mo in THAI_MONTHS.items():
+        if name in t:
+            nums = re.findall(r"\d+", t)
+            d, y = int(nums[0]), int(nums[-1])
+            return f"{y - 543 if y > 2400 else y:04d}-{mo:02d}-{d:02d}"
+    m = re.fullmatch(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})", t)
+    if m:
+        d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        return f"{y - 543 if y > 2400 else y:04d}-{mo:02d}-{d:02d}"
+    m = re.fullmatch(r"(\d{4})[/.-](\d{1,2})[/.-](\d{1,2})", t)
+    if m:
+        y = int(m.group(1))
+        return f"{y - 543 if y > 2400 else y:04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    if re.fullmatch(r"\d{8}", t):  # 20261217 或 17122569
+        y = int(t[:4])
+        if 1900 < y < 2700:
+            return parse_date(f"{t[:4]}-{t[4:6]}-{t[6:]}")
+        return parse_date(f"{t[:2]}/{t[2:4]}/{t[4:]}")
+    return t
+
+
 def read_canonical_csv(path: Path) -> pd.DataFrame:
     """读取规范化 CSV。dtype=str 保证 '012345' 不会变成 12345。
     列内多个号码可用空格、逗号或分号分隔。
     最少需要列：date, first, two, three_last（缺失的奖项不参与评估）。"""
     df = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
-    df.columns = [c.strip().lower() for c in df.columns]
+    df = _normalize_columns(df)
     missing = {"date", "first", "two", "three_last"} - set(df.columns)
     if missing:
         raise ValueError(f"CSV 缺少必需列: {missing}")
@@ -86,6 +151,8 @@ def read_canonical_csv(path: Path) -> pd.DataFrame:
         df[c] = df[c].astype(str).str.replace(r"[,;|]", " ", regex=True).str.strip()
     if "source" not in df:
         df["source"] = ""
+    df["date_raw"] = df["date"]
+    df["date"] = df["date"].map(parse_date)
     return df[["date", *PRIZE_COLS.keys(), "source"]]
 
 

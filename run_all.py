@@ -41,7 +41,7 @@ def main():
     ap.add_argument("--nested-start", type=int, default=120)
     ap.add_argument("--nested-block", type=int, default=24)
     ap.add_argument("--quick", action="store_true", help="少量试验，仅用于检查流程")
-    ap.add_argument("--out", type=Path, default=ROOT / "results")
+    ap.add_argument("--out", type=Path, default=ROOT / "results/round1")
     a = ap.parse_args()
     out = a.out
     out.mkdir(parents=True, exist_ok=True)
@@ -173,18 +173,18 @@ def main():
                 ev0_mean=float(R["ev0"].mean()), ticket_price=TICKET_PRICE, seed=a.seed,
                 runtime_sec=round(time.time() - t_start), best_params=R["best"])
     dump_json(meta, out / "run_meta.json")
-    write_report(ROOT / "REPORT.md", meta, integ, R["summary"], null_df, pos_df, R["records"], NS, NR)
+    write_report(ROOT / "reports/REPORT_round1.md", meta, integ, R["summary"], null_df, pos_df, R["records"], NS, NR)
     (out / "run_log.txt").write_text("\n".join(log_lines), encoding="utf-8")
     log(f"\n完成，用时 {time.time()-t_start:.0f}s。报告：REPORT.md，结果目录：{out}")
 
 
-def rebuild_report(out=ROOT / "results"):
+def rebuild_report(out=ROOT / "results/round1"):
     """只根据 results/ 中已保存的结果重新生成 REPORT.md（不重跑实验）。"""
     import json as _j
     meta = _j.loads((out / "run_meta.json").read_text(encoding="utf-8"))
     integ = _j.loads((out / "integrity_report.json").read_text(encoding="utf-8"))
     rd = lambda f: pd.read_csv(out / f, dtype={"predicted": str, "actual_first": str, "actual_two": str})
-    write_report(ROOT / "REPORT.md", meta, integ, rd("summary.csv"), rd("null_calibration.csv"),
+    write_report(ROOT / "reports/REPORT_round1.md", meta, integ, rd("summary.csv"), rd("null_calibration.csv"),
                  rd("positive_control.csv"), rd("backtest_records.csv"), rd("nested_summary.csv"),
                  rd("nested_records.csv"))
 

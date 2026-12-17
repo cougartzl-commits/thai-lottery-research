@@ -1,0 +1,99 @@
+数据：thai-lotto-archive txt: data/raw/lottonumbers；原始 476 期，取最近 401 期：2010-02-16 ~ 2026-12-01
+必须包含 2026-12-17：否 —— 数据中没有这一期
+前导零审计：
+      prize  n_valid  n_short    share  binom_p verdict
+      first      401        0 0.097257 0.933668      正常
+ near_first      801        1 0.097378 0.859766     需检查
+     second     2001        4 0.098951 0.911001     需检查
+      third     4001        9 0.104224 0.370308     需检查
+     fourth    20003       16 0.100885 0.671404     需检查
+      fifth    40000        0 0.099950 0.980055      正常
+three_first      536        0 0.085821 0.313038      正常
+ three_last     1068        0 0.102060 0.798801      正常
+        two      401        0 0.112219 0.405050      正常
+重复审计：9 条；缺失奖项：2 条；日程异常：19 条
+
+== 2. 重跑全部模型（第一轮设置不变）==
+  random       tune   1/221 (0.45%)  holdout   3/120 (2.50%)  p=0.240  [0s]
+  repeat_last  tune   3/221 (1.36%)  holdout   3/120 (2.50%)  p=0.240  [0s]
+  freq_window  tune   8/221 (3.62%)  holdout   2/120 (1.67%)  p=0.506  [2s]
+  ewma         tune   6/221 (2.71%)  holdout   2/120 (1.67%)  p=0.506  [1s]
+  cross_prize  tune   8/221 (3.62%)  holdout   1/120 (0.83%)  p=0.818  [3s]
+  markov       tune  12/221 (5.43%)  holdout   1/120 (0.83%)  p=0.818  [2s]
+  ml           tune   8/221 (3.62%)  holdout   3/120 (2.50%)  p=0.240  [381s]
+  meihua       tune   8/221 (3.62%)  holdout   1/120 (0.83%)  p=0.818  [0s]
+  ganzhi       tune   7/221 (3.17%)  holdout   0/120 (0.00%)  p=1.000  [0s]
+  liuyao       tune   9/221 (4.07%)  holdout   1/120 (0.83%)  p=0.818  [0s]
+  hybrid       tune   7/221 (3.17%)  holdout   0/120 (0.00%)  p=1.000  [3s]
+  -- 嵌套滚动重调参 --
+  random       嵌套样本外   3/281 (1.07%)  p=0.759  [0s]
+  repeat_last  嵌套样本外   5/281 (1.78%)  p=0.364  [0s]
+  freq_window  嵌套样本外   5/281 (1.78%)  p=0.364  [5s]
+  ewma         嵌套样本外   4/281 (1.42%)  p=0.561  [5s]
+  cross_prize  嵌套样本外   5/281 (1.78%)  p=0.364  [10s]
+  markov       嵌套样本外  10/281 (3.56%)  p=0.007  [6s]
+  ml           嵌套样本外   3/281 (1.07%)  p=0.759  [315s]
+  meihua       嵌套样本外   2/281 (0.71%)  p=0.907  [0s]
+  ganzhi       嵌套样本外   3/281 (1.07%)  p=0.759  [0s]
+  liuyao       嵌套样本外   4/281 (1.42%)  p=0.561  [0s]
+  hybrid       嵌套样本外   1/281 (0.36%)  p=0.982  [9s]
+
+== 3. 逐位马尔可夫：早期 vs 近期 ==
+  早期 9/161 = 5.59%，近期 1/120 = 0.83%，Fisher p = 0.048
+
+== 4. 零假设校准：30 套随机数据 × 嵌套重调参 ==
+  rep  0: 最高 1.78%（freq_window），最小 p = 0.364
+  rep  1: 最高 2.14%（hybrid），最小 p = 0.209
+  rep  2: 最高 3.56%（repeat_last），最小 p = 0.007
+  rep  3: 最高 3.20%（random），最小 p = 0.020
+  rep  4: 最高 2.85%（cross_prize），最小 p = 0.048
+  rep  5: 最高 2.14%（random），最小 p = 0.209
+  rep  6: 最高 3.56%（random），最小 p = 0.007
+  rep  7: 最高 2.14%（repeat_last），最小 p = 0.208
+  rep  8: 最高 2.85%（markov），最小 p = 0.048
+  rep  9: 最高 1.78%（cross_prize），最小 p = 0.364
+  rep 10: 最高 2.85%（cross_prize），最小 p = 0.048
+  rep 11: 最高 1.78%（repeat_last），最小 p = 0.365
+  rep 12: 最高 3.56%（ewma），最小 p = 0.007
+  rep 13: 最高 3.20%（freq_window），最小 p = 0.020
+  rep 14: 最高 2.85%（freq_window），最小 p = 0.048
+  rep 15: 最高 2.14%（random），最小 p = 0.209
+  rep 16: 最高 1.78%（freq_window），最小 p = 0.364
+  rep 17: 最高 2.49%（liuyao），最小 p = 0.106
+  rep 18: 最高 2.14%（random），最小 p = 0.209
+  rep 19: 最高 3.20%（freq_window），最小 p = 0.020
+  rep 20: 最高 2.49%（random），最小 p = 0.106
+  rep 21: 最高 3.56%（ganzhi），最小 p = 0.007
+  rep 22: 最高 3.20%（meihua），最小 p = 0.020
+  rep 23: 最高 2.49%（freq_window），最小 p = 0.106
+  rep 24: 最高 2.49%（freq_window），最小 p = 0.106
+  rep 25: 最高 2.85%（ewma），最小 p = 0.048
+  rep 26: 最高 2.14%（hybrid），最小 p = 0.209
+  rep 27: 最高 2.49%（freq_window），最小 p = 0.106
+  rep 28: 最高 2.49%（meihua），最小 p = 0.106
+  rep 29: 最高 1.78%（random），最小 p = 0.365
+
+== 5. 参数网格持续性（上一段好的参数，下一段还好吗？）==
+ from_period  to_period  spearman  top10pct_prev  top10pct_next  best_prev  best_next  all_next  n_best
+           1          2 -0.013822       0.028449       0.012406   0.058824   0.007843  0.010730       3
+           2          3 -0.117683       0.027914       0.011765   0.070588   0.011765  0.016839       1
+           3          4  0.137504       0.039138       0.019457   0.058824   0.030233  0.013449      10
+
+== 6. 动态参数：重调参频率 × 回看窗口 ==
+  blk12_expanding: freq_window 1.78%  ewma 1.42%  cross_prize 1.07%  markov 2.85%  meihua 0.71%  ganzhi 1.78%  liuyao 1.78%  hybrid 0.71%  [67s]
+  blk12_lookback120: freq_window 1.42%  ewma 1.07%  cross_prize 1.07%  markov 2.49%  meihua 1.42%  ganzhi 1.42%  liuyao 2.14%  hybrid 2.14%  [44s]
+  blk24_expanding: freq_window 1.78%  ewma 1.42%  cross_prize 1.78%  markov 3.56%  meihua 0.71%  ganzhi 1.07%  liuyao 1.42%  hybrid 0.36%  [34s]
+  blk24_lookback120: freq_window 1.78%  ewma 1.07%  cross_prize 1.07%  markov 2.49%  meihua 1.42%  ganzhi 1.07%  liuyao 1.78%  hybrid 1.07%  [21s]
+  blk48_expanding: freq_window 0.71%  ewma 1.07%  cross_prize 2.14%  markov 2.85%  meihua 0.71%  ganzhi 1.07%  liuyao 1.42%  hybrid 0.71%  [16s]
+  blk48_lookback120: freq_window 0.71%  ewma 0.36%  cross_prize 1.42%  markov 3.20%  meihua 1.07%  ganzhi 1.07%  liuyao 1.42%  hybrid 1.07%  [10s]
+
+== 7. 模型组合 ==
+  ensemble_data        3/281 = 1.07%  p=0.759
+  ensemble_data+meta   3/281 = 1.07%  p=0.759
+  ftl_meta             3/281 = 1.07%  p=0.759
+  ftl_data             9/281 = 3.20%  p=0.020
+  ftl_all              6/281 = 2.14%  p=0.208
+  第二轮新增检验共 53 项；Holm 后显著：0 项；可靠达 5%：0 项
+
+== 8. 前瞻登记（冻结模型，只用今后的新开奖检验）==
+{"baseline": 0.014117708333333335, "n_future_draws": 48, "hits_needed_for_p_lt_0_05": 3, "hits_needed_for_5pct": 3, "power_if_true_rate_5pct": 0.4329543645632286, "power_if_true_rate_3pct": 0.17411348116300318, "final": {"n_future_draws": 96, "hits_needed_for_p_lt_0_05": 4, "hits_needed_for_5pct": 5, "power_if_true_rate_5pct": 0.7127694156159957, "power_if_true_rate_3pct": 0.32547542331292845}, "rule": "主要检验在未来 96 期（约 4 年）完成：马尔可夫命中 ≥4 期才算显著优于随机（单一预先指定检验，单侧 α=0.05）；48 期时做一次中期观察（≥3 期），不据此下结论。"}
