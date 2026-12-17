@@ -1,0 +1,136 @@
+{
+  "source": "thai-lotto-archive txt: data/raw/lottonumbers",
+  "nested": {
+    "start": 120,
+    "block": 24,
+    "trials": {
+      "freq_window": 50,
+      "ewma": 50,
+      "cross_prize": 50,
+      "markov": 50,
+      "ml": 6,
+      "hybrid": 66
+    },
+    "k_crit": 11,
+    "power": {
+      "0.02": 0.02746949467840254,
+      "0.03": 0.22632781792327855,
+      "0.05": 0.8343614526673402
+    },
+    "dates": [
+      "2015-02-16",
+      "2026-12-01"
+    ]
+  },
+  "n": 401,
+  "warmup": 60,
+  "idx_tune": [
+    60,
+    280
+  ],
+  "idx_hold": [
+    281,
+    400
+  ],
+  "tune_dates": [
+    "2012-08-16",
+    "2021-12-01"
+  ],
+  "hold_dates": [
+    "2021-12-16",
+    "2026-12-01"
+  ],
+  "trials": {
+    "freq_window": 150,
+    "ewma": 150,
+    "cross_prize": 150,
+    "markov": 150,
+    "ml": 30,
+    "hybrid": 200
+  },
+  "null_reps": 20,
+  "leakage": {
+    "random": true,
+    "repeat_last": true,
+    "freq_window": true,
+    "ewma": true,
+    "cross_prize": true,
+    "markov": true,
+    "ml": true,
+    "meihua": true,
+    "ganzhi": true,
+    "liuyao": true,
+    "hybrid": true
+  },
+  "k_crit": 7,
+  "power": {
+    "0.02": 0.010733784668150028,
+    "0.03": 0.07025257603851684,
+    "0.05": 0.39366199913481364
+  },
+  "p0_mean_all": 0.014124364089775559,
+  "p0_mean_hold": 0.014098674999999998,
+  "ev0_mean": 47.98573566084788,
+  "ticket_price": 80,
+  "seed": 0,
+  "runtime_sec": 865,
+  "best_params": {
+    "random": {},
+    "repeat_last": {},
+    "freq_window": {
+      "W": 271,
+      "direction": "hot",
+      "w2": 0.7805291762864555
+    },
+    "ewma": {
+      "halflife": 0.921787399435193,
+      "direction": "cold",
+      "w2": 0.5292686992873508
+    },
+    "cross_prize": {
+      "W": 54,
+      "direction": "hot",
+      "gamma": 0.036628214323469965,
+      "w2": 0.8743504567503759
+    },
+    "markov": {
+      "lag": 2,
+      "W": 123,
+      "alpha": 0.02687902304355808,
+      "w2": 0.27801707990720914
+    },
+    "ml": {
+      "algo": "rf",
+      "L": 1,
+      "w2": 0.3805554105601315,
+      "max_depth": 7
+    },
+    "meihua": {
+      "number_system": "xiantian",
+      "order": "reverse",
+      "qigua": "ymdh"
+    },
+    "ganzhi": {
+      "mapping": "hetu_yinyang",
+      "order": "year_month_day"
+    },
+    "liuyao": {
+      "qigua": "ymdh",
+      "mapping": "hetu_yinyang",
+      "order": "bottom_up",
+      "gua": "bian"
+    },
+    "hybrid": {
+      "meta_family": "meihua",
+      "meta_params": {
+        "number_system": "xiantian",
+        "order": "ben_hu_bian",
+        "qigua": "ymdh"
+      },
+      "halflife": 4.768917687959064,
+      "direction": "hot",
+      "beta": 2.6152366566901017,
+      "w2": 0.7182827797032255
+    }
+  }
+}

@@ -1,0 +1,473 @@
+{
+  "n_rows": 401,
+  "date_min": "2010-02-16",
+  "date_max": "2026-12-01",
+  "gap_days_median": 15.0,
+  "suspected_lost_leading_zero": 30,
+  "issues": [
+    {
+      "type": "dup_across_prizes",
+      "date": "2010-05-02",
+      "detail": "六位数奖项之间存在重复号码"
+    },
+    {
+      "type": "dup_in_prize",
+      "date": "2012-02-16",
+      "detail": "fifth 内有重复号码"
+    },
+    {
+      "type": "dup_across_prizes",
+      "date": "2012-02-16",
+      "detail": "六位数奖项之间存在重复号码"
+    },
+    {
+      "type": "dup_in_prize",
+      "date": "2016-11-01",
+      "detail": "fifth 内有重复号码"
+    },
+    {
+      "type": "dup_across_prizes",
+      "date": "2016-11-01",
+      "detail": "六位数奖项之间存在重复号码"
+    },
+    {
+      "type": "dup_in_prize",
+      "date": "2018-02-01",
+      "detail": "fifth 内有重复号码"
+    },
+    {
+      "type": "dup_across_prizes",
+      "date": "2018-02-01",
+      "detail": "六位数奖项之间存在重复号码"
+    },
+    {
+      "type": "dup_in_prize",
+      "date": "2019-08-01",
+      "detail": "fifth 内有重复号码"
+    },
+    {
+      "type": "dup_across_prizes",
+      "date": "2019-08-01",
+      "detail": "六位数奖项之间存在重复号码"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "near_first: '347' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "second: '694' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "second: '288' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "second: '765' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "second: '16' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "third: '431' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "third: '176' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "third: '014' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "third: '449' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "third: '52' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "third: '655' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "third: '389' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "third: '137' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "third: '995' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '22' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '242' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '602' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '239' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '389' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '37' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '449' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '328' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '111' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '690' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '87' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '531' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '955' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '476' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '889' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "short_number",
+      "date": "2026-01-16",
+      "detail": "fourth: '61' 位数不足（疑似丢失前导零）"
+    },
+    {
+      "type": "count",
+      "date": "2026-01-16",
+      "detail": "fourth 有 19 个，期望 50"
+    },
+    {
+      "type": "missing",
+      "date": "2026-01-16",
+      "detail": "fifth 为空"
+    },
+    {
+      "type": "near_first_mismatch",
+      "date": "2026-01-16",
+      "detail": "837706 347 vs 一等奖 878972"
+    },
+    {
+      "type": "dup_across_prizes",
+      "date": "2026-01-16",
+      "detail": "六位数奖项之间存在重复号码"
+    },
+    {
+      "type": "dup_in_prize",
+      "date": "2026-06-16",
+      "detail": "fifth 内有重复号码"
+    },
+    {
+      "type": "dup_across_prizes",
+      "date": "2026-06-16",
+      "detail": "六位数奖项之间存在重复号码"
+    },
+    {
+      "type": "gap",
+      "date": "2020-05-16",
+      "detail": "距上一期 61 天（可能停开/延期或缺期）"
+    }
+  ],
+  "issue_counts": {
+    "short_number": 30,
+    "dup_across_prizes": 7,
+    "dup_in_prize": 5,
+    "count": 1,
+    "missing": 1,
+    "near_first_mismatch": 1,
+    "gap": 1
+  },
+  "uniformity": {
+    "first_pos1": {
+      "chi2": 8.650872817955113,
+      "p": 0.47010536070989106
+    },
+    "first_pos2": {
+      "chi2": 9.0,
+      "p": 0.43727418891386693
+    },
+    "first_pos3": {
+      "chi2": 8.301745635910224,
+      "p": 0.5040468035161234
+    },
+    "first_pos4": {
+      "chi2": 4.6109725685785525,
+      "p": 0.8668178465394988
+    },
+    "first_pos5": {
+      "chi2": 12.391521197007481,
+      "p": 0.19212608642522183
+    },
+    "first_pos6": {
+      "chi2": 12.890274314214464,
+      "p": 0.1676344152271074
+    },
+    "two_100cat": {
+      "chi2": 97.00498753117208,
+      "p": 0.5379468112844458
+    }
+  },
+  "cleaning_log": [
+    {
+      "date": "2026-01-16",
+      "col": "near_first",
+      "action": "drop",
+      "value": "347"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "second",
+      "action": "drop",
+      "value": "694"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "second",
+      "action": "drop",
+      "value": "288"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "second",
+      "action": "drop",
+      "value": "765"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "second",
+      "action": "drop",
+      "value": "16"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "third",
+      "action": "drop",
+      "value": "431"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "third",
+      "action": "drop",
+      "value": "176"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "third",
+      "action": "drop",
+      "value": "014"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "third",
+      "action": "drop",
+      "value": "449"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "third",
+      "action": "drop",
+      "value": "52"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "third",
+      "action": "drop",
+      "value": "655"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "third",
+      "action": "drop",
+      "value": "389"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "third",
+      "action": "drop",
+      "value": "137"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "third",
+      "action": "drop",
+      "value": "995"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "22"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "242"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "602"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "239"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "389"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "37"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "449"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "328"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "111"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "690"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "87"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "531"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "955"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "476"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "889"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "fourth",
+      "action": "drop",
+      "value": "61"
+    },
+    {
+      "date": "2026-01-16",
+      "col": "near_first",
+      "action": "drop_mismatch",
+      "value": "837706"
+    }
+  ],
+  "issue_counts_after_cleaning": {
+    "dup_across_prizes": 6,
+    "dup_in_prize": 5,
+    "count": 3,
+    "missing": 2,
+    "gap": 1
+  }
+}

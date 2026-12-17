@@ -1,0 +1,6 @@
+lunar_python==1.5.0
+numpy==2.5.3
+optuna==5.1.0
+pandas==3.0.5
+scikit-learn==1.10.0
+scipy==1.18.1
