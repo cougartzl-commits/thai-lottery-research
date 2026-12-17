@@ -73,15 +73,15 @@ def convert_txt_archive(folder: Path) -> pd.DataFrame:
 
 COLUMN_ALIASES = {
     "date": ["date", "draw_date", "drawdate", "日期", "开奖日期", "วันที่", "งวด", "งวดวันที่"],
-    "first": ["first", "first_prize", "prize1", "prize_1", "1st", "一等奖", "头奖", "รางวัลที่1", "รางวัลที่ 1"],
-    "near_first": ["near_first", "nearby", "near", "近一等奖", "รางวัลข้างเคียงรางวัลที่1"],
-    "second": ["second", "prize2", "prize_2", "2nd", "二等奖", "รางวัลที่2"],
-    "third": ["third", "prize3", "prize_3", "3rd", "三等奖", "รางวัลที่3"],
-    "fourth": ["fourth", "prize4", "prize_4", "4th", "四等奖", "รางวัลที่4"],
-    "fifth": ["fifth", "prize5", "prize_5", "5th", "五等奖", "รางวัลที่5"],
-    "three_first": ["three_first", "front3", "first3", "front_three", "前三位", "เลขหน้า3ตัว"],
-    "three_last": ["three_last", "last3", "back3", "three", "后三位", "เลขท้าย3ตัว"],
-    "two": ["two", "last2", "back2", "two_last", "后两位", "后二位", "เลขท้าย2ตัว"],
+    "first": ["first", "first_prize", "firstprize", "prize1", "prize_1", "1st", "一等奖", "头奖", "รางวัลที่1", "รางวัลที่ 1"],
+    "near_first": ["near_first", "near_first_prize", "nearby", "near", "近一等奖", "รางวัลข้างเคียงรางวัลที่1"],
+    "second": ["second", "second_prize", "prize2", "prize_2", "2nd", "二等奖", "รางวัลที่2"],
+    "third": ["third", "third_prize", "prize3", "prize_3", "3rd", "三等奖", "รางวัลที่3"],
+    "fourth": ["fourth", "fourth_prize", "prize4", "prize_4", "4th", "四等奖", "รางวัลที่4"],
+    "fifth": ["fifth", "fifth_prize", "prize5", "prize_5", "5th", "五等奖", "รางวัลที่5"],
+    "three_first": ["three_first", "front_three_digits", "first_three_digits", "front3", "first3", "front_three", "前三位", "เลขหน้า3ตัว"],
+    "three_last": ["three_last", "last_three_digits", "last3", "back3", "three", "后三位", "เลขท้าย3ตัว"],
+    "two": ["two", "last_two_digits", "last2", "back2", "two_last", "后两位", "后二位", "เลขท้าย2ตัว"],
 }
 
 
@@ -136,11 +136,30 @@ def parse_date(s: str) -> str:
     return t
 
 
+def _long_to_wide(df: pd.DataFrame) -> pd.DataFrame:
+    """长表（每行一个号码：日期, 奖项, 号码）转为每期一行。号码保持字符串，组内保持文件原顺序。"""
+    cols = {c.strip().lower(): c for c in df.columns}
+    dcol = next((cols[c] for c in ("draw_date", "date", "日期") if c in cols), None)
+    if dcol is None or "prize" not in cols or "number" not in cols:
+        return df
+    pc, nc = cols["prize"], cols["number"]
+    lut = {n.lower().replace(" ", ""): k for k, names in COLUMN_ALIASES.items() for n in names}
+    lab = df[pc].str.strip().str.lower().str.replace(" ", "")
+    unknown = sorted(set(lab) - set(lut))
+    if unknown:
+        raise ValueError(f"无法识别的奖项名称: {unknown}")
+    tmp = pd.DataFrame({"date": df[dcol].str.strip(), "col": lab.map(lut), "num": df[nc].str.strip()})
+    wide = tmp.groupby(["date", "col"], sort=False)["num"].agg(" ".join).unstack(fill_value="").reset_index()
+    wide.columns.name = None
+    return wide
+
+
 def read_canonical_csv(path: Path) -> pd.DataFrame:
     """读取规范化 CSV。dtype=str 保证 '012345' 不会变成 12345。
     列内多个号码可用空格、逗号或分号分隔。
     最少需要列：date, first, two, three_last（缺失的奖项不参与评估）。"""
     df = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    df = _long_to_wide(df)
     df = _normalize_columns(df)
     missing = {"date", "first", "two", "three_last"} - set(df.columns)
     if missing:

@@ -1,0 +1,4 @@
+draw_date,model,predicted,data_last_draw,hit_any,prizes_hit,payout_baht,scored
+2027-01-02,markov,229408,2026-12-17,,,,0
+2027-01-02,ensemble_data,101106,2026-12-17,,,,0
+2027-01-02,random,006947,2026-12-17,,,,0

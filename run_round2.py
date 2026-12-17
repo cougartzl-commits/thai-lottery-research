@@ -25,6 +25,7 @@ from lottery.integrity import duplicate_audit, leading_zero_audit, missing_prize
 from lottery.models import Features, predict
 from lottery.prizes import baseline_prob, poisson_binomial_sf
 from lottery.report2 import write_report2
+from lottery.report3 import write_report3
 
 ROOT = Path(__file__).resolve().parent
 FAMILIES = ["random", "repeat_last", "freq_window", "ewma", "cross_prize", "markov", "ml",
@@ -45,9 +46,15 @@ def main():
     ap.add_argument("--null-reps", type=int, default=30)
     ap.add_argument("--grid-null-reps", type=int, default=10)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--round", type=int, default=2)
+    ap.add_argument("--report", type=Path, default=ROOT / "REPORT.md")
+    ap.add_argument("--registry", type=Path, default=ROOT / "prospective/registered_models.json")
+    ap.add_argument("--next-date", default=None, help="为冻结模型生成下一期预测并写入台账（仅第三轮起）")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--out", type=Path, default=ROOT / "results/round2")
     a = ap.parse_args()
+    if a.csv:
+        a.csv = a.csv.resolve()
     out = a.out
     out.mkdir(parents=True, exist_ok=True)
     q = a.quick
@@ -66,6 +73,13 @@ def main():
     else:
         raw = convert_txt_archive(a.archive)
         source = "thai-lotto-archive txt: data/raw/lottonumbers"
+    n_rows_raw = None
+    cross, cross_meta = None, None
+    if a.csv:
+        n_rows_raw = sum(1 for _ in open(a.csv, encoding="utf-8-sig")) - 1
+        if a.archive.exists():
+            cross, cross_meta = crosscheck(raw, convert_txt_archive(a.archive))
+            cross.to_csv(out / "crosscheck_vs_archive.csv", index=False, encoding="utf-8-sig")
     raw["_d"] = pd.to_datetime(raw["date"], errors="coerce")
     n_raw = len(raw)
     raw = raw.sort_values("_d").drop(columns="_d").reset_index(drop=True).iloc[-a.n_draws:].reset_index(drop=True)
@@ -163,6 +177,9 @@ def main():
         gnull.append(ps)
     gnull = pd.concat(gnull, ignore_index=True)
     gnull.to_csv(out / "grid_persistence_null.csv", index=False)
+    gcr = pd.DataFrame({"family": [g[0] for g in grid], "overall": M.mean(1)})
+    grid_family_overall = {f: dict(n=int(len(g)), mean=float(g.overall.mean()), max=float(g.overall.max()))
+                           for f, g in gcr.groupby("family")}
     period_dates = [(str(draws.dates[idx_all[c0]].date()), str(draws.dates[idx_all[c1 - 1]].date()))
                     for c0, c1 in zip(cuts[:-1], cuts[1:])]
 
@@ -244,24 +261,92 @@ def main():
                        "ensemble_data": dict(family="ensemble_data", params=last),
                        "random": dict(family="random", params={})},
                evaluation=prospective_rule(float(p0[-48:].mean())))
-    pdir = ROOT / "prospective"
-    pdir.mkdir(exist_ok=True)
-    dump_json(reg, pdir / "registered_models.json")
+    a.registry.parent.mkdir(exist_ok=True)
+    dump_json(reg, a.registry)
+    next_pred = None
+    if a.next_date and a.round >= 3:
+        import subprocess, sys
+        args = [sys.executable, "-W", "ignore", str(ROOT / "predict_next.py"), "--date", a.next_date]
+        if a.csv:
+            args += ["--csv", str(a.csv)]
+        res = subprocess.run(args, capture_output=True, text=True, cwd=ROOT, check=True)
+        tk = {ln.split()[1]: ln.split()[2] for ln in res.stdout.strip().splitlines()}
+        next_pred = dict(date=a.next_date, tickets=tk)
+        log(res.stdout.strip())
     log(json.dumps(reg["evaluation"], ensure_ascii=False))
 
     # ============================================================ 9. 报告
-    meta = dict(source=source, n=n, n_raw=n_raw, must_include=a.must_include, must_ok=must_ok,
+    meta = dict(source=source, n=n, n_raw=n_raw, n_rows_raw=n_rows_raw, cross=cross_meta,
+                grid_family_overall=grid_family_overall, next_prediction=next_pred, round=a.round, must_include=a.must_include, must_ok=must_ok,
                 date_range=[str(draws.dates[0].date()), str(draws.dates[-1].date())],
                 split_date=split_date, nested_start_date=str(draws.dates[a.nested_start].date()),
                 trials=trials, nested_trials=ntr, null_reps=int(null_df.rep.nunique()),
                 grid_size=len(grid), grid_null_reps=int(gnull.rep.nunique()), period_dates=period_dates,
                 p0_mean=float(p0.mean()), seed=a.seed, runtime_sec=round(time.time() - T0))
-    dump_json(dict(meta=meta, markov=MA), out / "round2_meta.json")
+    dump_json(dict(meta=meta, markov=MA), out / f"round{a.round}_meta.json")
     r1 = ROOT / "results/round1"
-    write_report2(ROOT / "REPORT.md", meta, integ, audits, R["summary"], NS, MA, null_df, pers, pers_fam, gnull,
-                  S2, reg, r1, pd.concat(recs2, ignore_index=True))
+    if a.round >= 3:
+        write_report3(a.report, meta, integ, audits, R["summary"], NS, MA, null_df, pers, pers_fam, gnull,
+                      S2, reg, r1, ROOT / "results/round2", pd.concat(recs2, ignore_index=True), cross)
+    else:
+        write_report2(a.report, meta, integ, audits, R["summary"], NS, MA, null_df, pers, pers_fam, gnull,
+                      S2, reg, r1, pd.concat(recs2, ignore_index=True))
     (out / "run_log.txt").write_text("\n".join(logs), encoding="utf-8")
     log(f"\n完成，用时 {time.time()-T0:.0f}s")
+
+
+def crosscheck(user: pd.DataFrame, arch: pd.DataFrame):
+    """用户数据与公开存档逐期逐奖项比对（按号码集合比较，不看顺序）。
+    日期不同但关键奖项完全相同的期，视为同一期的不同日期标注。"""
+    from lottery.data import PRIZE_COLS
+    a = arch.set_index("date")
+    u = user.set_index("date")
+    key = ["first", "three_first", "three_last", "two"]
+    sig = lambda r: tuple(sorted(r[c].split()) for c in key).__repr__()
+    a_sig = {sig(r): d for d, r in a.iterrows()}
+    rows, labels, n_overlap = [], [], 0
+    for d, r in u.iterrows():
+        ad = d if d in a.index else a_sig.get(sig(r))
+        if ad is None:
+            rows.append(dict(date=d, archive_date="", prize="*", only_user="", only_archive="", note="公开存档中没有这一期"))
+            continue
+        n_overlap += 1
+        if ad != d:
+            note = {"2020-05-16": "2020-04-01 那期因新冠延期，于 2020-05-16 开奖：用户数据按原定日期标注，存档按实际开奖日期标注",
+                    "2026-01-16": "1 月 16 日教师节，依规顺延至 1 月 17 日开奖；用户数据为 17 日，存档为 16 日"}.get(ad, "日期标注不同")
+            labels.append(dict(user=d, archive=ad, note=note))
+        for c in PRIZE_COLS:
+            x, y = sorted(r[c].split()), sorted(a.loc[ad, c].split())
+            if x != y:
+                rows.append(dict(date=d, archive_date=ad, prize=c, only_user=" ".join(sorted(set(x) - set(y))),
+                                 only_archive=" ".join(sorted(set(y) - set(x))), note=f"用户 {len(x)} 个 / 存档 {len(y)} 个"))
+    df = pd.DataFrame(rows, columns=["date", "archive_date", "prize", "only_user", "only_archive", "note"])
+    real = df[df.prize != "*"]
+    meta = dict(n_overlap=n_overlap, n_not_in_archive=int((df.prize == "*").sum()),
+                not_in_archive=df.loc[df.prize == "*", "date"].tolist(),
+                n_key_diff=int(real.prize.isin(key).sum()), n_lower_diff=int((~real.prize.isin(key)).sum()),
+                date_label_diffs=labels)
+    return real.reset_index(drop=True), meta
+
+
+def rebuild_report3(out=ROOT / "results/round3"):
+    """只用 results/round3 已保存的结果重新生成第三轮 REPORT.md（不重跑实验）。"""
+    J = json.loads((out / "round3_meta.json").read_text(encoding="utf-8"))
+    rd = lambda f: pd.read_csv(out / f, dtype={"predicted": str, "draw_date": str, "hit_any": str, "payout_baht": str})
+    audits = {k: pd.read_csv(out / f"integrity_{k}.csv", dtype=str, keep_default_na=False)
+              for k in ("leading_zero", "duplicates", "missing_prizes", "schedule")}
+    lz = audits["leading_zero"]
+    for c in ("width", "n_valid", "n_short", "leading_zero"):
+        lz[c] = lz[c].astype(int)
+    for c in ("share", "binom_p"):
+        lz[c] = lz[c].astype(float)
+    integ = json.loads((out / "integrity_report.json").read_text(encoding="utf-8"))
+    reg = json.loads((ROOT / "prospective/registered_models.json").read_text(encoding="utf-8"))
+    cross = pd.read_csv(out / "crosscheck_vs_archive.csv", dtype=str) if (out / "crosscheck_vs_archive.csv").exists() else None
+    write_report3(ROOT / "REPORT.md", J["meta"], integ, audits, rd("rerun_summary.csv"), rd("rerun_nested_summary.csv"),
+                  J["markov"], rd("null_nested_calibration.csv"), rd("grid_persistence.csv"),
+                  rd("grid_persistence_by_family.csv"), rd("grid_persistence_null.csv"), rd("stability_summary.csv"),
+                  reg, ROOT / "results/round1", ROOT / "results/round2", rd("stability_records.csv"), cross)
 
 
 def rebuild_report(out=ROOT / "results/round2"):
@@ -305,7 +390,9 @@ def GROUPN(fam):
 
 if __name__ == "__main__":
     import sys
-    if "--report-only" in sys.argv:
+    if "--report-only" in sys.argv and "3" in sys.argv:
+        rebuild_report3()
+    elif "--report-only" in sys.argv:
         rebuild_report()
     else:
         main()

@@ -1,0 +1,75 @@
+{
+  "n_rows": 401,
+  "date_min": "2010-03-01",
+  "date_max": "2026-12-17",
+  "gap_days_median": 15.0,
+  "suspected_lost_leading_zero": 0,
+  "issues": [
+    {
+      "type": "dup_across_prizes",
+      "date": "2010-05-02",
+      "detail": "六位数奖项之间存在重复号码"
+    },
+    {
+      "type": "dup_across_prizes",
+      "date": "2016-11-01",
+      "detail": "六位数奖项之间存在重复号码"
+    },
+    {
+      "type": "dup_in_prize",
+      "date": "2019-08-01",
+      "detail": "fifth 内有重复号码"
+    },
+    {
+      "type": "dup_across_prizes",
+      "date": "2019-08-01",
+      "detail": "六位数奖项之间存在重复号码"
+    },
+    {
+      "type": "gap",
+      "date": "2020-06-01",
+      "detail": "距上一期 61 天（可能停开/延期或缺期）"
+    }
+  ],
+  "issue_counts": {
+    "dup_across_prizes": 3,
+    "dup_in_prize": 1,
+    "gap": 1
+  },
+  "uniformity": {
+    "first_pos1": {
+      "chi2": 8.301745635910224,
+      "p": 0.5040468035161234
+    },
+    "first_pos2": {
+      "chi2": 9.29925187032419,
+      "p": 0.41012180913255863
+    },
+    "first_pos3": {
+      "chi2": 8.201995012468828,
+      "p": 0.5139252960015974
+    },
+    "first_pos4": {
+      "chi2": 4.511221945137156,
+      "p": 0.8746689724846622
+    },
+    "first_pos5": {
+      "chi2": 12.391521197007481,
+      "p": 0.19212608642522183
+    },
+    "first_pos6": {
+      "chi2": 12.391521197007481,
+      "p": 0.19212608642522183
+    },
+    "two_100cat": {
+      "chi2": 97.00498753117208,
+      "p": 0.5379468112844458
+    }
+  },
+  "cleaning_log": [],
+  "issue_counts_after_cleaning": {
+    "dup_across_prizes": 3,
+    "dup_in_prize": 1,
+    "gap": 1
+  }
+}

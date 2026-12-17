@@ -1,0 +1,13 @@
+{
+  "random": true,
+  "repeat_last": true,
+  "freq_window": true,
+  "ewma": true,
+  "cross_prize": true,
+  "markov": true,
+  "ml": true,
+  "meihua": true,
+  "ganzhi": true,
+  "liuyao": true,
+  "hybrid": true
+}

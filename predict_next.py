@@ -55,9 +55,17 @@ def main():
         led = pd.read_csv(LEDGER, dtype=str)
         dates = d.dates.strftime("%Y-%m-%d")
         for i, r in led.iterrows():
-            if r.get("scored") == "1" or r["draw_date"] not in set(dates):
+            if r.get("scored") == "1":
                 continue
-            t = int(np.where(dates == r["draw_date"])[0][0])
+            # 优先按日期匹配；若实际开奖日与登记的预计日期不同，取“数据最后一期”之后的第一期
+            if r["draw_date"] in set(dates):
+                t = int(np.where(dates == r["draw_date"])[0][0])
+            else:
+                after = np.where(d.dates > pd.Timestamp(r["data_last_draw"]))[0]
+                if not len(after):
+                    continue
+                t = int(after[0])
+                led.loc[i, "actual_draw_date"] = dates[t]
             H = hit_matrix(d, np.array([t]), np.array([int(r["predicted"])]))
             led.loc[i, "hit_any"] = str(int(H.any()))
             led.loc[i, "prizes_hit"] = "|".join(c for j, c in enumerate(PRIZE_ORDER) if H[0, j])
