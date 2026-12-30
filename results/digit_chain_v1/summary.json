@@ -1,0 +1,35 @@
+{
+  "protocol": "11535638776b5e2dc7b22fe1fa9f8159c6e4dc8c",
+  "issue_comment": 8220510723,
+  "sha256": "7962d516b86b0bb64da1169e64e9fc0110d7f2b0479df816d9757cc850db90da",
+  "reference_sha256": "b1a7172696049a8f3239a7d32726804a27d045ea76c4f9f3337105eb16fea9d2",
+  "numpy": "2.6.0",
+  "scipy": "1.17.0",
+  "pandas": "2.2.3",
+  "start": "2018-03-02",
+  "end": "2026-12-17",
+  "n": 209,
+  "warmup": 60,
+  "expected": 2.949616,
+  "uniform": 0.014112995215311003,
+  "any_v1_hits": 3,
+  "C": {
+    "hits": 2,
+    "rate": 0.009569377990430622,
+    "log_gain": -0.0506551022912328,
+    "p_upper": 0.7971072661357743,
+    "bonferroni": 1.0,
+    "matches_with_any": 1,
+    "eligible": false
+  },
+  "S": {
+    "hits": 1,
+    "rate": 0.004784688995215311,
+    "log_gain": -0.005555268157561157,
+    "p_upper": 0.9493232866717046,
+    "bonferroni": 1.0,
+    "matches_with_any": 1,
+    "eligible": false
+  },
+  "same_ticket_count": 75
+}
