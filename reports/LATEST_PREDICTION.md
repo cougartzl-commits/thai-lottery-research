@@ -22,12 +22,25 @@
 
 第三轮历史探索（任意奖）：马尔可夫嵌套回测 7/281，95% 区间 1.01%–5.07%，Holm p=1.000。等权集成历史方案 0/281。401 期均匀基准约 1.4125%。这些方案与当前固定参数的前瞻成绩分开统计。新增三组无历史验证结论。
 
-独立实验和占卜规则由两个隔离的 Codex 窗口分别制定，后续按固定代码计算。Claude Code 尚未复核。占卜仅作实验。日期沿用登记或后续日程，须核实官方改期。历史资料存在未解决的低等奖差异。
+独立实验和占卜规则由两个隔离的 Codex 窗口分别制定，后续按固定代码计算。占卜仅作实验。日期沿用登记或后续日程，须核实官方改期。历史资料存在未解决的低等奖差异。
 
 [冻结记录](../prospective/joint/frozen/2027-01-02.json) · [协议](../prospective/JOINT.md) · [历史报告](../REPORT.md)
 
-## 外部占卜窗口（单列，非盲实验）
+## [Issue #1](https://github.com/cougartzl-commits/thai-lottery-research/issues/1) · 外部登记与独立复核
 
-2027-01-02：GLO 日历与 PPTV 日期报道均对应当期（[GLO](https://www.glo.or.th/calendar) · [PPTV](https://www.pptvhd36.com/news/%E0%B8%A5%E0%B8%AD%E0%B8%95%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B8%B5%E0%B9%88/289583)）。外部铜钱日期模拟 v1 登记于 2026-12-30 17:41:24 ICT，实验号码 `916550`，状态 `published_before_submission`；其他组已公开，因此不计盲测，与原五组及随机对照分开，未开奖、尚无命中记录。
+Claude Code 独立复核 **BLOCKED**，尚无经核实的复算回执。
 
-[冻结记录](https://github.com/cougartzl-commits/thai-lottery-research/blob/e6f361e64fbd92b76e594680c9b826e2eb130ea5/prospective/joint/external/divination/2027-01-02.json)（首次提交 e6f361e64fbd92b76e594680c9b826e2eb130ea5）。2026-12-30 当前 ChatGPT/Codex 执行环境手动触发核验：冻结版本与 main 文件一致，执行 `python3 prospective/joint/external/coins_v1.py check 2027-01-02` 成功（退出码 0）。本次仅核验外部流程，不代表完整研究套件复跑或 Claude 独立复核；Claude Code 回执仍待查。没有提高中奖率的证据。
+外部铜钱日期模拟 v1 与原梅花组、五组主表和随机对照分开统计。
+
+2027-01-02 · `916550` · 非盲，其他组已先公开（`published_before_submission`） · 待开奖。
+
+登记时间 2026-12-30T17:41:24+07:00。[Issue 回执](https://github.com/cougartzl-commits/thai-lottery-research/issues/1#issuecomment-8218316897) · [首次冻结](https://github.com/cougartzl-commits/thai-lottery-research/blob/e6f361e64fbd92b76e594680c9b826e2eb130ea5/prospective/joint/external/divination/2027-01-02.json) `e6f361e64fbd92b76e594680c9b826e2eb130ea5`。
+
+日程依据来自[此前核对](https://github.com/cougartzl-commits/thai-lottery-research/issues/1#issuecomment-8218651951) · [GLO](https://www.glo.or.th/calendar) · [独立来源](https://www.pptvhd36.com/news/%E0%B8%A5%E0%B8%AD%E0%B8%95%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B8%B5%E0%B9%88/289583)。
+
+| 外部实验 | 命中 / 核验期数 | 同期均匀单注平均覆盖率 | 固定随机票命中 / 可配对期数 |
+|---|---:|---:|---:|
+| 盲测 | 0/0 | 暂无样本 | 0/0 |
+| 非盲 | 0/0 | 暂无样本 | 0/0 |
+
+[外部规则的历史复算与检验](ISSUE1_COINS_AUDIT.md)仅作探索，未计入上表。

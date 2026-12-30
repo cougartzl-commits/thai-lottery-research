@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-02",
+  "schedule": [
+    "https://www.glo.or.th/calendar",
+    "https://www.pptvhd36.com/news/%E0%B8%A5%E0%B8%AD%E0%B8%95%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B8%B5%E0%B9%88/289583"
+  ],
+  "schedule_evidence": "https://github.com/cougartzl-commits/thai-lottery-research/issues/1#issuecomment-8218651951",
+  "coins": {
+    "commit": "e6f361e64fbd92b76e594680c9b826e2eb130ea5",
+    "receipt": "https://github.com/cougartzl-commits/thai-lottery-research/issues/1#issuecomment-8218316897",
+    "receipt_at": "2026-12-30T10:44:35Z",
+    "sha256": "318c7e58dbc8a5ebad7ece0df202ab6e21a629f2f2d10b88eaf6c79e79c4d3b8",
+    "verified_blind": false
+  }
+}

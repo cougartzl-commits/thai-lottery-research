@@ -1,0 +1,34 @@
+{
+  "seed": 202612301,
+  "repetitions": 9999,
+  "numpy": "2.6.0",
+  "rule_sha256": "cc100fc3f3bc1c07e1f41e63b038fd450bbf747977643c87d08a94b60133a96f",
+  "sources": {
+    "data/user/lottery_401_draws_2026-12-17.csv": "88f0467c450b1a3503849dee958ad0c0774223d1e5f069b8aee1cbb8abad3960",
+    "results/round3/draws_clean.csv": "7962d516b86b0bb64da1169e64e9fc0110d7f2b0479df816d9757cc850db90da"
+  },
+  "checked_dates": 401,
+  "score_differences": 0,
+  "overall": {
+    "draws": 401,
+    "hits": 6,
+    "expected": 5.664016999999999,
+    "uniform": 0.014124730673316706,
+    "random_tail": 0.49976099802461815
+  },
+  "old": {
+    "draws": 132,
+    "hits": 2,
+    "expected": 1.8679,
+    "uniform": 0.014150757575757575,
+    "random_tail": 0.5588440914623075
+  },
+  "modern": {
+    "draws": 269,
+    "hits": 4,
+    "expected": 3.796117,
+    "uniform": 0.014111959107806693,
+    "random_tail": 0.5268793901822715
+  },
+  "permutation_p": 0.6236
+}

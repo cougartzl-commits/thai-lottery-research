@@ -137,8 +137,10 @@ def report(f, scores, shadow):
         lines.append(f"\n同期逐期枚举百万号码，平均任意奖覆盖率 {np.mean([s['uniform'] for s in scores]):.4%}。")
     lines += ['', '前五行为研究组，最后一行为额外对照。区间按单模型独立同分布二项假设计算，仅作描述。公平开奖下单号一等奖概率为百万分之一。',
               '', '第三轮历史探索（任意奖）：马尔可夫嵌套回测 7/281，95% 区间 1.01%–5.07%，Holm p=1.000。等权集成历史方案 0/281。401 期均匀基准约 1.4125%。这些方案与当前固定参数的前瞻成绩分开统计。新增三组无历史验证结论。',
-              '', '独立实验和占卜规则由两个隔离的 Codex 窗口分别制定，后续按固定代码计算。Claude Code 尚未复核。占卜仅作实验。日期沿用登记或后续日程，须核实官方改期。历史资料存在未解决的低等奖差异。',
+              '', '独立实验和占卜规则由两个隔离的 Codex 窗口分别制定，后续按固定代码计算。占卜仅作实验。日期沿用登记或后续日程，须核实官方改期。历史资料存在未解决的低等奖差异。',
               '', f"[冻结记录](../prospective/joint/frozen/{f['date']}.json) · [协议](../prospective/JOINT.md) · [历史报告](../REPORT.md)"]
+    from lottery.external_review import render
+    lines += render(f['date'])
     Path('reports/LATEST_PREDICTION.md').write_text('\n'.join(lines)+'\n')
 
 
