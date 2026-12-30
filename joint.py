@@ -14,6 +14,7 @@ from scipy.stats import binomtest
 from sklearn.ensemble import RandomForestClassifier
 
 from lottery import independent, oracle
+from lottery.any_prize import replay
 from lottery.data import PRIZE_COLS, to_arrays, fmt6
 from lottery.models import Features, predict
 from lottery.prizes import PRIZE_ORDER, baseline_prob, hit_matrix
@@ -94,7 +95,26 @@ def score(row, frozen):
     return dict(date=row['date'], uniform=float(baseline_prob(d)[0][0]), hits=hits)
 
 
-def report(f, scores):
+def track_targets(scores):
+    """Only the original primary series, once at the first 96 eligible draws."""
+    cohort = scores[:96]
+    h = sum(bool(s['hits']['markov']) for s in cohort)
+    n = len(cohort)
+    lines = ['### 单注中任意奖的研究目标', '',
+             f'原主模型有效进度 {n}/96，命中 {h} 期。仅检验首批 96 期，不合并五组。']
+    if n < 96:
+        lines.append('未到固定检验期，无法确认命中率超过 10% 或相对随机提升 10%。')
+    else:
+        lower = binomtest(h, n, alternative='greater').proportion_ci().low
+        lines.append(f'单侧 95% 精确下限 {lower:.4%}。')
+        for name, threshold in [('公平上界', .014168), ('公平上界的 1.10 倍', .014168*1.1),
+                                ('绝对命中率 10%', .10)]:
+            status = '超过' if lower > threshold else '未能确认超过'
+            lines.append(f'- {status}{name}（{threshold:.5%}）')
+    return lines
+
+
+def report(f, scores, shadow):
     lines = [f"# 泰国彩票联合研究 · 预计 {f['date']}", '',
              f"冻结于 {f['created']}（曼谷） · 训练截至 {f['last']}，共 {f['n']} 期。",
              '', '| 组别 | 六位数 | 前瞻中任意奖 / 期数 | 95% 精确区间 |', '|---|---|---|---|']
@@ -104,6 +124,10 @@ def report(f, scores):
         ci = binomtest(h, n).proportion_ci() if n else None
         interval = f'{ci.low:.2%}–{ci.high:.2%}' if ci else '暂无样本'
         lines.append(f"| {name} | `{f['tickets'][k]}` | {h}/{n} | {interval} |")
+    lines += ['', *track_targets(scores), '']
+    shadow_hits = sum(bool(s['hits']['any_v1']) for s in shadow)
+    lines.append(f'候选模型 Any v1 单独观察，已评分 {len(shadow)} 期，命中 {shadow_hits} 期。'
+                 '[目标、证据要求与历史试验](ANY_PRIZE.md)')
     if scores:
         lines += ['', '### 序贯监测（探索性）', '', '以公平开奖任意奖概率上界 1.4168% 对比预设 5% 备择，五组统一证据阈值为 100。']
         for key in list(LABELS)[:-1]:
@@ -136,22 +160,23 @@ def main():
         if previous and row['date'] <= max(previous):
             raise ValueError('拒绝倒插或重复录入')
         save(ROOT/'draws'/f"{row['date']}.json", row)
-    scores = []
+    scores, shadow = [], []
     for p in sorted((ROOT/'draws').glob('*.json')):
         row = json.loads(p.read_text())
         validate(row, now)
         if row['date'] != p.stem or row['date'] <= df.date.max():
             raise ValueError('日期冲突')
         df = pd.concat([df, pd.DataFrame([row])], ignore_index=True)
-        lock = ROOT/'frozen'/p.name
-        if lock.exists():
-            result = score(row, json.loads(lock.read_text()))
-            path = ROOT/'scores'/p.name
-            if not path.exists():
-                save(path, result)
-            if json.loads(path.read_text()) != result:
-                raise ValueError('评分变动')
-            scores.append(result)
+        for directory, series in [(ROOT, scores), (ROOT/'any_v1', shadow)]:
+            lock = directory/'frozen'/p.name
+            if lock.exists():
+                result = score(row, json.loads(lock.read_text()))
+                path = directory/'scores'/p.name
+                if not path.exists():
+                    save(path, result)
+                if json.loads(path.read_text()) != result:
+                    raise ValueError('评分变动')
+                series.append(result)
     if args.next:
         if args.next <= now.date() or args.next.isoformat() <= df.date.max():
             raise ValueError('只允许提前冻结')
@@ -162,10 +187,16 @@ def main():
                        data_sha256=hashlib.sha256(df.to_csv(index=False).encode()).hexdigest(),
                        tickets=generate(df, args.next))
             save(path, obj)
-        report(json.loads(path.read_text()), scores)
+        original = json.loads(path.read_text())
+        candidate = ROOT/'any_v1'/'frozen'/path.name
+        if not candidate.exists() and original['last'] == df.date.max():
+            save(candidate, dict(date=str(args.next), created=now.isoformat(), last=df.date.max(),
+                                 data_sha256=hashlib.sha256(df.to_csv(index=False).encode()).hexdigest(),
+                                 tickets={'any_v1': list(replay(df))[-1]}))
+        report(original, scores, shadow)
     elif scores:
         latest = max((ROOT/'frozen').glob('*.json'))
-        report(json.loads(latest.read_text()), scores)
+        report(json.loads(latest.read_text()), scores, shadow)
     print('latest draw', df.date.max(), 'scored', len(scores))
 
 
