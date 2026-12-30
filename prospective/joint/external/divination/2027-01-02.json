@@ -1,0 +1,79 @@
+{
+  "draw_date": "2027-01-02",
+  "created_at": "2026-12-30T17:41:24+07:00",
+  "status": "published_before_submission",
+  "glo": "https://www.glo.or.th/service/sample-lotto",
+  "cross": "https://www.js100.com/th/site/news/view/165128",
+  "notes": "External simulation only. Independent of other ticket values. Score separately from the five groups. No claim of predictive power.",
+  "method": "ChatGPT simulated three coins / date-only",
+  "method_version": "1.0.0",
+  "input": {
+    "seed": "thai-l6/chatgpt/coins-v1/2027-01-02",
+    "calendar": "Gregorian",
+    "timezone": "Asia/Bangkok"
+  },
+  "rule": "SHA256(ASCII seed), first 6 bytes bottom up. Bits 0,1,2 give 2+bit. Sum each triple. Odd yang, even yin. Change 6 to 9 and 9 to 6. From SHA256(ASCII seed + '/digits/' + decimal counter starting 0), keep bytes <250 in order and take mod 10 for 6 offsets. Each digit = (original line sum + offset) mod 10, bottom line first.",
+  "coins": [
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      3,
+      2,
+      3
+    ],
+    [
+      2,
+      2,
+      3
+    ],
+    [
+      2,
+      3,
+      2
+    ],
+    [
+      3,
+      3,
+      3
+    ],
+    [
+      2,
+      3,
+      2
+    ]
+  ],
+  "lines": [
+    6,
+    8,
+    7,
+    7,
+    9,
+    7
+  ],
+  "original": {
+    "upper": "乾",
+    "lower": "艮",
+    "name": "遁"
+  },
+  "moving": [
+    1,
+    5
+  ],
+  "changed": {
+    "upper": "离",
+    "lower": "离",
+    "name": "离"
+  },
+  "offsets": [
+    3,
+    3,
+    9,
+    8,
+    6,
+    3
+  ],
+  "candidate": "916550"
+}
