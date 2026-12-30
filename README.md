@@ -7,6 +7,7 @@
 - 第二轮（公开存档替代数据，稳定性研究）：`reports/REPORT_round2.md`、`results/round2/`
 - 第一轮（公开存档替代数据，基础实验）：`reports/REPORT_round1.md`、`results/round1/`
 - 前瞻登记：`prospective/`
+- [近期冷热与周期性复核（2026-12-30）](reports/RECENCY_CYCLES.md)
 
 ## 运行
 

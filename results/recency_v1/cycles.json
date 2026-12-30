@@ -1,0 +1,19 @@
+{
+  "seed": 20261232,
+  "permutations": 9999,
+  "max_lag": 24,
+  "tests": 192,
+  "min_adjusted_p": 0.1436,
+  "numpy": "2.6.0",
+  "earlier_check": {
+    "start": "2010-03-01",
+    "end": "2015-08-16",
+    "position": "first_2",
+    "lag": 8,
+    "pairs": 124,
+    "matches": 10,
+    "null_rate": 0.10779551237566505,
+    "seed": 20261233,
+    "p_two_sided": 0.3822
+  }
+}
