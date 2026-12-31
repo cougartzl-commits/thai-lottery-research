@@ -26,6 +26,10 @@
 
 [冻结记录](../prospective/joint/frozen/2027-01-02.json) · [协议](../prospective/JOINT.md) · [历史报告](../REPORT.md)
 
+[2026-12-17 训练数据复核](L6_SOURCE_2026-12-17.md)已完成，9 类奖项共 173 条记录与 GLO 和 Kapook 一致。
+
+2026-12-31 核对 [GLO 日历](https://www.glo.or.th/calendar)及 [JS100 调期公告](https://www.js100.com/th/site/news/view/165128)，下期开奖日为 2027-01-02。
+
 ## [Issue #1](https://github.com/cougartzl-commits/thai-lottery-research/issues/1) · 外部登记与独立复核
 
 Claude Code 独立复核 **BLOCKED**，尚无经核实的复算回执。

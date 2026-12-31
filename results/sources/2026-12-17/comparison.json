@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-17",
+  "pdf_url": "https://api.glo.or.th/utility/file/download/36ed02b9-fe3c-4408-bf4e-bc068843a9f0",
+  "counts": {
+    "first": 1,
+    "three_first": 2,
+    "three_last": 2,
+    "two": 1,
+    "near_first": 2,
+    "second": 5,
+    "third": 10,
+    "fourth": 50,
+    "fifth": 100
+  },
+  "differences": {
+    "pdf": [],
+    "kapook": [],
+    "raw": [],
+    "clean": []
+  },
+  "sha256": {
+    "api": "403b94f8f6e97c17b26e6168b09d9c929addd157e818ab063b94ebaae3ef7fad",
+    "pdf": "f3f927a817ad4bc658938a927725ca74f7f6db4b2dff3599f47bce63891b1af9",
+    "kapook": "71a948fbd68fff3e9cf3ecebaec0ba07a289565fd59ae47fcdf199d53aff6a4d",
+    "raw": "88f0467c450b1a3503849dee958ad0c0774223d1e5f069b8aee1cbb8abad3960",
+    "clean": "7962d516b86b0bb64da1169e64e9fc0110d7f2b0479df816d9757cc850db90da"
+  },
+  "normalized": {
+    "api": "624dafb022d50e76bdb998a727c05f3cc57cf61cd274ea35675c39c8b2caf144",
+    "pdf": "624dafb022d50e76bdb998a727c05f3cc57cf61cd274ea35675c39c8b2caf144",
+    "kapook": "624dafb022d50e76bdb998a727c05f3cc57cf61cd274ea35675c39c8b2caf144",
+    "raw": "624dafb022d50e76bdb998a727c05f3cc57cf61cd274ea35675c39c8b2caf144",
+    "clean": "624dafb022d50e76bdb998a727c05f3cc57cf61cd274ea35675c39c8b2caf144"
+  }
+}

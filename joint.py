@@ -140,6 +140,9 @@ def report(f, scores, shadow):
               '', '独立实验和占卜规则由两个隔离的 Codex 窗口分别制定，后续按固定代码计算。占卜仅作实验。日期沿用登记或后续日程，须核实官方改期。历史资料存在未解决的低等奖差异。',
               '', f"[冻结记录](../prospective/joint/frozen/{f['date']}.json) · [协议](../prospective/JOINT.md) · [历史报告](../REPORT.md)"]
     from lottery.external_review import render
+    lines += ['', '[2026-12-17 训练数据复核](L6_SOURCE_2026-12-17.md)已完成，9 类奖项共 173 条记录与 GLO 和 Kapook 一致。']
+    if f['date'] == '2027-01-02':
+        lines += ['', '2026-12-31 核对 [GLO 日历](https://www.glo.or.th/calendar)及 [JS100 调期公告](https://www.js100.com/th/site/news/view/165128)，下期开奖日为 2027-01-02。']
     lines += render(f['date'])
     Path('reports/LATEST_PREDICTION.md').write_text('\n'.join(lines)+'\n')
 

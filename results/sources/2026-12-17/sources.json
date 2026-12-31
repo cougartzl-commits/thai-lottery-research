@@ -1,0 +1,43 @@
+{
+  "official_latest": {
+    "url": "https://www.glo.or.th/api/lottery/getLatestLottery",
+    "retrieved_at": "2026-12-31T17:59:00+07:00",
+    "sha256": "403b94f8f6e97c17b26e6168b09d9c929addd157e818ab063b94ebaae3ef7fad",
+    "post": {}
+  },
+  "official": {
+    "url": "https://api.glo.or.th/utility/file/download/36ed02b9-fe3c-4408-bf4e-bc068843a9f0",
+    "retrieved_at": "2026-12-31T17:58:44+07:00",
+    "sha256": "f3f927a817ad4bc658938a927725ca74f7f6db4b2dff3599f47bce63891b1af9"
+  },
+  "kapook": {
+    "url": "https://lottery.kapook.com/check/171269",
+    "retrieved_at": "2026-12-31T17:59:01+07:00",
+    "sha256": "71a948fbd68fff3e9cf3ecebaec0ba07a289565fd59ae47fcdf199d53aff6a4d"
+  },
+  "cal": {
+    "url": "https://www.glo.or.th/api/calendar/getCalendarList",
+    "retrieved_at": "2026-12-31T17:59:03+07:00",
+    "sha256": "62bc73b01d4f944e8277436961a9527fdbde8ef19b3c27f0c6abac3ad19c879c",
+    "post": {
+      "lang": "th",
+      "offset": 0,
+      "next": 6
+    },
+    "evidence": [
+      {
+        "newsId": "72cf5191-47c2-4169-a9c7-02f5eced93c2",
+        "title": "กำหนดวันจำหน่ายสลากกินแบ่งรัฐบาลหกหลัก (Lottery 6: L6) แบบใบ แก่ตัวแทนจำหน่ายสลาก ในส่วนภูมิภาค งวดวันที่ 2 และ 17 มกราคม 2570"
+      },
+      {
+        "newsId": "3680f2d6-3e53-44d4-8daa-670a92b56245",
+        "title": "กำหนดวันจำหน่ายสลากกินแบ่งรัฐบาลหกหลัก (Lottery 6: L6) แบบใบ แก่ตัวแทนจำหน่ายสลาก ในส่วนกลาง งวดวันที่ 2 และ 17 มกราคม 2570"
+      }
+    ]
+  },
+  "js100": {
+    "url": "https://www.js100.com/th/site/news/view/165128",
+    "retrieved_at": "2026-12-31T17:57:36+07:00",
+    "sha256": "85b8f6e82a153f26e55cc8b9672e630e387dd058cc045e767cb6753f9118f29d"
+  }
+}
