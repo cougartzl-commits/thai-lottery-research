@@ -15,6 +15,7 @@ from sklearn.ensemble import RandomForestClassifier
 
 from lottery import independent, oracle
 from lottery.any_prize import replay
+from lottery.monitoring import trace
 from lottery.data import PRIZE_COLS, to_arrays, fmt6
 from lottery.models import Features, predict
 from lottery.prizes import PRIZE_ORDER, baseline_prob, hit_matrix
@@ -124,16 +125,17 @@ def report(f, scores, shadow):
         ci = binomtest(h, n).proportion_ci() if n else None
         interval = f'{ci.low:.2%}–{ci.high:.2%}' if ci else '暂无样本'
         lines.append(f"| {name} | `{f['tickets'][k]}` | {h}/{n} | {interval} |")
-    lines += ['', *track_targets(scores), '']
+    lines += ['', *track_targets(scores), '',
+              '[96 期检验能力与提前判断的误报风险](MONITORING_2027-01-01.md)', '']
     shadow_hits = sum(bool(s['hits']['any_v1']) for s in shadow)
     lines.append(f'候选模型 Any v1 单独观察，已评分 {len(shadow)} 期，命中 {shadow_hits} 期。'
                  '[目标、证据要求与历史试验](ANY_PRIZE.md)')
     if scores:
         lines += ['', '### 序贯监测（探索性）', '', '以公平开奖任意奖概率上界 1.4168% 对比预设 5% 备择，五组统一证据阈值为 100。']
         for key in list(LABELS)[:-1]:
-            hits = sum(bool(s['hits'][key]) for s in scores)
-            e = (.05/.014168)**hits * (.95/.985832)**(len(scores)-hits)
-            lines.append(f"- {LABELS[key]} 的 e 值为 {e:.4g}")
+            e, first = trace(scores, key)
+            status = f'首次达到复核门槛的日期为 {first}' if first else '尚未达到复核门槛'
+            lines.append(f"- {LABELS[key]} 的当前 e 值为 {e:.4g}，{status}。")
         lines.append(f"\n同期逐期枚举百万号码，平均任意奖覆盖率 {np.mean([s['uniform'] for s in scores]):.4%}。")
     lines += ['', '前五行为研究组，最后一行为额外对照。区间按单模型独立同分布二项假设计算，仅作描述。公平开奖下单号一等奖概率为百万分之一。',
               '', '第三轮历史探索（任意奖）：马尔可夫嵌套回测 7/281，95% 区间 1.01%–5.07%，Holm p=1.000。等权集成历史方案 0/281。401 期均匀基准约 1.4125%。这些方案与当前固定参数的前瞻成绩分开统计。新增三组无历史验证结论。',
@@ -142,7 +144,7 @@ def report(f, scores, shadow):
     from lottery.external_review import render
     lines += ['', '[2026-12-17 训练数据复核](L6_SOURCE_2026-12-17.md)已完成，9 类奖项共 173 条记录与 GLO 和 Kapook 一致。']
     if f['date'] == '2027-01-02':
-        lines += ['', '2026-12-31 核对 [GLO 日历](https://www.glo.or.th/calendar)及 [JS100 调期公告](https://www.js100.com/th/site/news/view/165128)，下期开奖日为 2027-01-02。']
+        lines += ['', '2027-01-01 核对 [GLO 日历](https://www.glo.or.th/calendar)及 [Kapook 期次页](https://lottery.kapook.com/check/020170)，下期开奖日为 2027-01-02。']
     lines += render(f['date'])
     Path('reports/LATEST_PREDICTION.md').write_text('\n'.join(lines)+'\n')
 

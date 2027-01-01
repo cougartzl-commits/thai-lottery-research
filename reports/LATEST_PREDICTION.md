@@ -16,6 +16,8 @@
 原主模型有效进度 0/96，命中 0 期。仅检验首批 96 期，不合并五组。
 未到固定检验期，无法确认命中率超过 10% 或相对随机提升 10%。
 
+[96 期检验能力与提前判断的误报风险](MONITORING_2027-01-01.md)
+
 候选模型 Any v1 单独观察，已评分 0 期，命中 0 期。[目标、证据要求与历史试验](ANY_PRIZE.md)
 
 前五行为研究组，最后一行为额外对照。区间按单模型独立同分布二项假设计算，仅作描述。公平开奖下单号一等奖概率为百万分之一。
@@ -28,7 +30,7 @@
 
 [2026-12-17 训练数据复核](L6_SOURCE_2026-12-17.md)已完成，9 类奖项共 173 条记录与 GLO 和 Kapook 一致。
 
-2026-12-31 核对 [GLO 日历](https://www.glo.or.th/calendar)及 [JS100 调期公告](https://www.js100.com/th/site/news/view/165128)，下期开奖日为 2027-01-02。
+2027-01-01 核对 [GLO 日历](https://www.glo.or.th/calendar)及 [Kapook 期次页](https://lottery.kapook.com/check/020170)，下期开奖日为 2027-01-02。
 
 ## [Issue #1](https://github.com/cougartzl-commits/thai-lottery-research/issues/1) · 外部登记与独立复核
 
