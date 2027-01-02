@@ -1,0 +1,79 @@
+{
+  "draw_date": "2027-01-17",
+  "created_at": "2027-01-02T18:02:26+07:00",
+  "status": "published_before_submission",
+  "glo": "https://www.glo.or.th/calendar",
+  "cross": "https://www.bangkokbiznews.com/news/news-update/1267234",
+  "notes": "External simulation only. Independent of other ticket values. Score separately from the five groups. No claim of predictive power.",
+  "method": "ChatGPT simulated three coins / date-only",
+  "method_version": "1.0.0",
+  "input": {
+    "seed": "thai-l6/chatgpt/coins-v1/2027-01-17",
+    "calendar": "Gregorian",
+    "timezone": "Asia/Bangkok"
+  },
+  "rule": "SHA256(ASCII seed), first 6 bytes bottom up. Bits 0,1,2 give 2+bit. Sum each triple. Odd yang, even yin. Change 6 to 9 and 9 to 6. From SHA256(ASCII seed + '/digits/' + decimal counter starting 0), keep bytes <250 in order and take mod 10 for 6 offsets. Each digit = (original line sum + offset) mod 10, bottom line first.",
+  "coins": [
+    [
+      3,
+      2,
+      2
+    ],
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      2,
+      3,
+      3
+    ],
+    [
+      2,
+      3,
+      3
+    ],
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      2,
+      3,
+      2
+    ]
+  ],
+  "lines": [
+    7,
+    6,
+    8,
+    8,
+    6,
+    7
+  ],
+  "original": {
+    "upper": "艮",
+    "lower": "震",
+    "name": "颐"
+  },
+  "moving": [
+    2,
+    5
+  ],
+  "changed": {
+    "upper": "巽",
+    "lower": "兑",
+    "name": "中孚"
+  },
+  "offsets": [
+    7,
+    8,
+    6,
+    9,
+    4,
+    4
+  ],
+  "candidate": "444701"
+}
