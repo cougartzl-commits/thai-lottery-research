@@ -1,0 +1,25 @@
+{
+  "date": "2027-01-17",
+  "created": "2027-01-02T18:03:38+07:00",
+  "last": "2027-01-02",
+  "n": 402,
+  "versions": {
+    "markov": "主模型 · 马尔可夫 R3",
+    "ensemble_data": "AI 集成 1 · 等权 R3",
+    "forest": "AI 集成 2 · 随机森林 + 频率 v1",
+    "independent": "独立实验 · 贝叶斯 v1",
+    "oracle": "占卜实验 · 梅花日期法 v1",
+    "random": "均匀随机对照 R3"
+  },
+  "sklearn": "1.8.0",
+  "numpy": "2.6.0",
+  "data_sha256": "41ca891482092b370e3fe7ba92463473e7cf71707174bcaaac39b11e8eddda81",
+  "tickets": {
+    "markov": "521490",
+    "ensemble_data": "540703",
+    "random": "691797",
+    "forest": "980403",
+    "independent": "911607",
+    "oracle": "677877"
+  }
+}

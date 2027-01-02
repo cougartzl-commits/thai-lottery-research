@@ -1,0 +1,19 @@
+{
+  "draw_date": "2027-01-02",
+  "scored_at": "2027-01-02T18:03:39+07:00",
+  "method_version": "1.0.0",
+  "status": "published_before_submission",
+  "freeze_commit": "e6f361e64fbd92b76e594680c9b826e2eb130ea5",
+  "record_sha256": "318c7e58dbc8a5ebad7ece0df202ab6e21a629f2f2d10b88eaf6c79e79c4d3b8",
+  "official": "https://api.glo.or.th/utility/file/download/e1dbe38f-5656-4f21-a617-2420dfc541fe",
+  "cross": "https://lottery.kapook.com/check/020170",
+  "candidate": "916550",
+  "hit": false,
+  "result": {
+    "date": "2027-01-02",
+    "uniform": 0.014142,
+    "hits": {
+      "external_coins_v1": []
+    }
+  }
+}

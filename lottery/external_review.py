@@ -153,7 +153,12 @@ def render(target):
             if result is not None:
                 groups[rec['status']].append(result)
             if key == target:
-                state = '盲测' if rec['status'] == 'blinded' else '非盲，其他组已先公开'
+                if rec['status'] == 'blinded':
+                    state = '盲测'
+                elif proof.get('shared_executor') is True:
+                    state = '非盲，共享执行器按占卜组封存算法代跑'
+                else:
+                    state = '非盲，其他组已先公开'
                 outcome = '待开奖' if now.date() < day else '待核实完整开奖和评分'
                 if result is not None:
                     outcome = '中任意奖' if result[0] else '未中'

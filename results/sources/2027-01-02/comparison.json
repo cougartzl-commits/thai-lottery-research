@@ -1,0 +1,29 @@
+{
+  "date": "2027-01-02",
+  "pdf_url": "https://api.glo.or.th/utility/file/download/e1dbe38f-5656-4f21-a617-2420dfc541fe",
+  "counts": {
+    "first": 1,
+    "three_first": 2,
+    "three_last": 2,
+    "two": 1,
+    "near_first": 2,
+    "second": 5,
+    "third": 10,
+    "fourth": 50,
+    "fifth": 100
+  },
+  "differences": {
+    "pdf": [],
+    "kapook": []
+  },
+  "sha256": {
+    "api": "88f0331ad0cdb1f8112a1857afa2aa38b7edc64e612bf4d673633cdea1fc6cc5",
+    "pdf": "81b9e6355bf6f66a735575b4bad19825b17e2b83ed96a896d35940602e32a46d",
+    "kapook": "447ea70784f48e7540df54669a635c7517e29126d57899d1140d8f42f74b7466"
+  },
+  "normalized": {
+    "api": "c6c86441500fe7cc77f36bd7e2d20bf66e87c09c8232cb503f2bf1363e7f42fb",
+    "pdf": "c6c86441500fe7cc77f36bd7e2d20bf66e87c09c8232cb503f2bf1363e7f42fb",
+    "kapook": "c6c86441500fe7cc77f36bd7e2d20bf66e87c09c8232cb503f2bf1363e7f42fb"
+  }
+}

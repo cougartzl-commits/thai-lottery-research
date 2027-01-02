@@ -1,0 +1,40 @@
+{
+  "date": "2027-01-02",
+  "distinct_winning_numbers": 14142,
+  "overlapping_numbers": 26,
+  "uniform": 0.014142,
+  "groups": {
+    "markov": {
+      "ticket": "229408",
+      "prizes": []
+    },
+    "ensemble_data": {
+      "ticket": "101106",
+      "prizes": []
+    },
+    "random": {
+      "ticket": "006947",
+      "prizes": []
+    },
+    "forest": {
+      "ticket": "901603",
+      "prizes": []
+    },
+    "independent": {
+      "ticket": "911607",
+      "prizes": []
+    },
+    "oracle": {
+      "ticket": "878678",
+      "prizes": []
+    },
+    "any_v1": {
+      "ticket": "230582",
+      "prizes": []
+    },
+    "external_coins_v1": {
+      "ticket": "916550",
+      "prizes": []
+    }
+  }
+}

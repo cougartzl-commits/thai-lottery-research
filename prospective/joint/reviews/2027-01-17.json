@@ -1,0 +1,16 @@
+{
+  "date": "2027-01-17",
+  "schedule": [
+    "https://www.glo.or.th/calendar",
+    "https://www.bangkokbiznews.com/news/news-update/1267234"
+  ],
+  "schedule_evidence": "https://github.com/cougartzl-commits/thai-lottery-research/issues/1#issuecomment-8305329434",
+  "coins": {
+    "commit": "c3d981bb6e744977ed851203f9e32a9496758c4d",
+    "receipt": "https://github.com/cougartzl-commits/thai-lottery-research/issues/1#issuecomment-8305329434",
+    "receipt_at": "2027-01-02T11:02:48Z",
+    "sha256": "0fbd1baf15a45d5d1eaac52236eb9176290c0034d1acb7f173b7b44e5394fa91",
+    "verified_blind": false,
+    "shared_executor": true
+  }
+}

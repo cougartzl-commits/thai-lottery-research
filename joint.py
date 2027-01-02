@@ -131,6 +131,10 @@ def report(f, scores, shadow):
     lines.append(f'候选模型 Any v1 单独观察，已评分 {len(shadow)} 期，命中 {shadow_hits} 期。'
                  '[目标、证据要求与历史试验](ANY_PRIZE.md)')
     if scores:
+        latest = scores[-1]['date']
+        recap = Path(f'reports/DRAW_{latest}.md')
+        if recap.is_file():
+            lines += ['', f'[最近一期逐组兑奖与复核 · {latest}]({recap.name})']
         lines += ['', '### 序贯监测（探索性）', '', '以公平开奖任意奖概率上界 1.4168% 对比预设 5% 备择，五组统一证据阈值为 100。']
         for key in list(LABELS)[:-1]:
             e, first = trace(scores, key)
